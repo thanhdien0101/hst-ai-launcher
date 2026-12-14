@@ -31,17 +31,11 @@
         if (p.desktopFolder) u += "&folder=" + enc(p.desktopFolder);
         return u;
       } },
-    // Account Claude PHỤ: link mở trong trình duyệt/hồ sơ đang đăng nhập — trang không chọn được account.
-    { key: "claude2-chat", side: "claude", short: "Phụ · Chat", full: "Claude phụ Chat", kind: "claude", extra: true,
+    // Account Claude PHỤ: dùng Project Claude Code (claude.ai/code/project/...). Trang không chọn được account:
+    // mở launcher trong hồ sơ trình duyệt đang đăng nhập account phụ.
+    { key: "claude2", side: "claude", short: "Phụ · Project", full: "Claude phụ Project", kind: "claude", extra: true,
       missing: function (p) { return !p.claude2Url; },
-      open: function (p) { return p.claude2Url || "https://claude.ai/new"; } },
-    { key: "claude2-web", side: "claude", short: "Phụ · Code Web", full: "Claude phụ Code Web", kind: "code", extra: true,
-      missing: function (p) { return !p.repo; },
-      open: function (p, text) {
-        var u = "https://claude.ai/code/new?q=" + enc(text);
-        if (p.repo) { u += "&repo=" + enc(p.repo); if (p.branch) u += "&branch=" + enc(p.branch); }
-        return u;
-      } }
+      open: function (p) { return p.claude2Url || "https://claude.ai/code"; } }
   ];
 
   function buildPrompt(p, env, action) {

@@ -10,7 +10,8 @@
  *   chatgptUrl    link Project ChatGPT: https://chatgpt.com/g/g-p-xxxx/project
  *   codexUrl      link Codex (để trống → https://chatgpt.com/codex)
  *   claudeUrl     link Project Claude account CHÍNH: https://claude.ai/project/<mã>
- *   claude2Url    link Project Claude account PHỤ (mở trong hồ sơ trình duyệt đang đăng nhập account phụ)
+ *   claude2Url    link Project của account Claude PHỤ (dạng https://claude.ai/code/project/chan_xxx,
+ *                 bỏ phần ?thread=...). Mở trong hồ sơ trình duyệt đang đăng nhập account phụ.
  *   repo          kho GitHub owner/ten-kho
  *   branch        nhánh làm việc hiện hành (đổi nhánh thì sửa ở đây)
  *   statusFile    tệp trạng thái AI đọc đầu tiên (ví dụ AMS_TRANG_THAI.md)
@@ -28,7 +29,7 @@ window.LAUNCHER_CONFIG = {
       chatgptUrl: "https://chatgpt.com/g/g-p-6b02df023dbc8191afcc35fbc29957eb-ams/project",
       codexUrl: "",
       claudeUrl: "https://claude.ai/project/01a20340-b7a9-7223-ae7b-5bfa3ca301c5",
-      claude2Url: "",
+      claude2Url: "https://claude.ai/code/project/chan_012ncbXo1zoohYZnBGf5cTJn",
       repo: "thanhdien0101/AMS",
       branch: "work/r5-4-6-s2sec1-gate-v1-build-20261128",
       statusFile: "AMS_TRANG_THAI.md",
