@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f2937">
+  <title>HST AI Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>HST AI Launcher</h1>
+    <details class="help">
+      <summary>Hướng dẫn</summary>
+      <ul>
+        <li><b>Tiếp tục</b>: chỉ copy prompt. Anh đang ở trong cuộc chat đó, dán vào rồi gửi.</li>
+        <li><b>Mới</b>: copy prompt và mở đúng nơi (Project / Codex / Claude Code). Dán rồi gửi.
+          Claude Code Web và Desktop tự điền sẵn prompt, anh chỉ cần kiểm rồi gửi.</li>
+        <li>Dán: <b>Ctrl+V</b> trên laptop, <b>giữ ngón tay → Dán</b> trên điện thoại.</li>
+        <li>Mỗi prompt mở đầu bằng nhãn <code>[DỰ ÁN · MÔI TRƯỜNG]</code>. AI thấy nhãn sai với instruction của nó thì phải dừng.</li>
+        <li>Claude Code Desktop bị ẩn trên điện thoại. Thêm/sửa dự án, link, prompt: sửa tệp <code>config.js</code>.</li>
+      </ul>
+    </details>
+  </header>
+
+  <main id="projects"></main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="manual">
+    <p>Trình duyệt chặn copy tự động. Chọn hết đoạn dưới rồi copy tay:</p>
+    <textarea id="manualText" rows="8" readonly></textarea>
+    <form method="dialog"><button>Đóng</button></form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
