@@ -25,6 +25,15 @@ Link Claude theo tài liệu chính thức:
 [app điện thoại](https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link).
 Không nền tảng nào mở được "cuộc chat đang dở" qua link chung, nên **Tiếp tục** không mở link.
 
+## Luồng không copy tay (v0.2)
+
+1. ChatGPT bấm **Tiếp tục** → ChatGPT đọc tệp trạng thái trên GitHub, phản biện, **tự ghi một tệp** vào thư mục phản biện (chỉ tệp đó).
+2. Claude bấm **Tiếp tục** → Claude đọc tệp trạng thái + tệp phản biện mới, xử lý, đẩy GitHub, cập nhật "CHỜ: ...".
+3. Lặp lại. Anh chỉ đọc kết quả và bấm. Mẫu instruction cần dán: [INSTRUCTION_MAU.md](INSTRUCTION_MAU.md).
+
+Dòng **Phụ · Project** dành cho account Claude phụ (Project kiểu Claude Code: `claude.ai/code/project/...`). Trang không chọn được account:
+mở trang launcher trong hồ sơ trình duyệt (Chrome profile) đang đăng nhập account phụ.
+
 ## Chống nhầm dự án
 
 Mọi prompt mở đầu bằng nhãn `[<id> · <môi trường>]`, ví dụ `[AMS · Claude Chat]`.

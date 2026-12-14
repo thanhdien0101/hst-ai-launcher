@@ -5,13 +5,13 @@
 
   // Môi trường cố định. open(p, text) trả về link cần mở cho nút "Mới".
   var ENVS = [
-    { key: "chatgpt-chat", side: "gpt", short: "Chat", full: "ChatGPT Chat", kind: "chat",
+    { key: "chatgpt-chat", side: "gpt", short: "Chat", full: "ChatGPT Chat", kind: "gpt",
       missing: function (p) { return !p.chatgptUrl; },
       open: function (p) { return p.chatgptUrl || "https://chatgpt.com/"; } },
-    { key: "chatgpt-codex", side: "gpt", short: "Codex", full: "ChatGPT Codex", kind: "code",
+    { key: "chatgpt-codex", side: "gpt", short: "Codex", full: "ChatGPT Codex", kind: "codex",
       missing: function () { return false; },
       open: function (p) { return p.codexUrl || "https://chatgpt.com/codex"; } },
-    { key: "claude-chat", side: "claude", short: "Chat", full: "Claude Chat", kind: "chat",
+    { key: "claude-chat", side: "claude", short: "Chat", full: "Claude Chat", kind: "claude",
       missing: function (p) { return !p.claudeUrl; },
       open: function (p) { return p.claudeUrl || "https://claude.ai/new"; } },
     { key: "claude-web", side: "claude", short: "Code Web", full: "Claude Code Web", kind: "code",
@@ -30,7 +30,12 @@
         var u = "claude://code/new?q=" + enc(text);
         if (p.desktopFolder) u += "&folder=" + enc(p.desktopFolder);
         return u;
-      } }
+      } },
+    // Account Claude PHỤ: dùng Project Claude Code (claude.ai/code/project/...). Trang không chọn được account:
+    // mở launcher trong hồ sơ trình duyệt đang đăng nhập account phụ.
+    { key: "claude2", side: "claude", short: "Phụ · Project", full: "Claude phụ Project", kind: "claude", extra: true,
+      missing: function (p) { return !p.claude2Url; },
+      open: function (p) { return p.claude2Url || "https://claude.ai/code"; } }
   ];
 
   function buildPrompt(p, env, action) {
@@ -39,7 +44,8 @@
     var vars = {
       label: "[" + p.id + " · " + env.full + "]",
       project: p.name, env: env.full,
-      repo: p.repo || "(chưa ghi kho)", branch: p.branch || "(nhánh mặc định)"
+      repo: p.repo || "(chưa ghi kho)", branch: p.branch || "(nhánh mặc định)",
+      statusFile: p.statusFile || "tệp trạng thái/HANDOFF", reviewDir: p.reviewDir || "thư mục phản biện"
     };
     return tpl.replace(/\{(\w+)\}/g, function (m, k) { return k in vars ? vars[k] : m; });
   }
@@ -99,6 +105,7 @@
       if (!url) note += "Dán vào cuộc chat đang làm rồi gửi.";
       else if (env.missing(p)) note += "Chưa ghi link/kho trong config.js: mở trang chung, anh tự chọn đúng dự án rồi dán.";
       else note += "Đã mở. Dán (nếu chưa điền sẵn) rồi gửi.";
+      if (env.extra) note += " Kiểm tra đang đăng nhập account Claude PHỤ.";
       toast(note);
     });
   }
@@ -120,6 +127,7 @@
       var missing = [];
       if (!p.chatgptUrl) missing.push("link ChatGPT");
       if (!p.claudeUrl) missing.push("link Claude");
+      if (!p.statusFile) missing.push("tệp trạng thái");
       if (!p.repo) missing.push("kho");
       if (missing.length) sum.appendChild(el("span", "warn", "chưa có " + missing.join(", ")));
       det.appendChild(sum);
@@ -129,7 +137,7 @@
         var col = el("section", "col " + s[0]);
         col.appendChild(el("h2", null, s[1]));
         ENVS.filter(function (e) { return e.side === s[0]; }).forEach(function (env) {
-          var box = el("div", "env" + (env.desktopOnly ? " desktop-only" : ""));
+          var box = el("div", "env" + (env.desktopOnly ? " desktop-only" : "") + (env.extra ? " extra" : ""));
           box.appendChild(el("div", "env-name", env.short));
           var btns = el("div", "btns");
           [["continue", "Tiếp tục", "cont"], ["new", "Mới", "new"]].forEach(function (a) {
