@@ -27,6 +27,8 @@ details.project[open] > summary::after { content: "▾"; }
 
 .env { margin-bottom: 8px; }
 .env-name { font-size: .85rem; font-weight: 600; margin-bottom: 4px; color: #1f2937; }
+.env.extra { border-top: 1px dashed #d1d5db; padding-top: 6px; }
+.env.extra .env-name { color: #6b7280; }
 .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .btns button {
   min-height: 42px; border-radius: 8px; font-size: .9rem; font-weight: 600; cursor: pointer;
